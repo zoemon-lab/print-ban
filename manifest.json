@@ -1,0 +1,27 @@
+{
+  "name": "プリントバン｜配布物の番人",
+  "short_name": "プリントバン",
+  "description": "配ったプリント・お便りを日付つきで記録し、その日休んだ子をチェックしておくと、「〇〇さんにまだ渡していないもの」が一人ずつまとまります。渡したらチェック。返事が必要なお便りは、だれが出したかを回収表で管理。休んだ子の机に入れる「お休みの日の",
+  "id": "/print-ban/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#a16207",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
