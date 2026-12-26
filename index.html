@@ -192,7 +192,7 @@ function demo(){return [{id:'h1',d:T(6),t:'学年だより 12月号',k:'dist',n:
 function defaults(){return {v:1,cls:'1年1組',roster:ROSTER.map((n,i)=>({no:String(i+1),name:n})),hs:demo(),tab:'list',show:'open'}}
 let S=defaults();
 function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('保存できませんでした')}}
 const nm=no=>S.roster.find(r=>r.no===no)?.name||no+'番';
 const owe=h=>h.ab.filter(n=>!h.gv.includes(n));
 const notRet=h=>h.k==='ret'?S.roster.map(r=>r.no).filter(n=>!h.rc.includes(n)):[];
@@ -220,7 +220,7 @@ const ACT={
   slips(){const m=perStu();const ks=Object.keys(m).sort((a,b)=>(+a||0)-(+b||0));printHTML(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-family:'BIZ UDPGothic',sans-serif">${ks.map(n=>`<div style="border:.5mm solid #a16207;border-radius:3mm;padding:4mm;break-inside:avoid;min-height:60mm"><div style="font-size:9pt;color:#a16207;font-weight:900">お休みの日の配布物</div><div style="font-size:14pt;font-weight:900;margin:1mm 0 2mm">${esc(nm(n))} さん</div>${m[n].map(h=>`<div style="font-size:10.5pt;border-bottom:.2mm dotted #999;padding:1mm 0">□ ${jpD(h.d)}　${esc(h.t)}${h.k==='ret'?'　<b style="color:#c00">（返事を出してね）</b>':''}${h.n?`<div style="font-size:8.5pt;color:#555;margin-left:5mm">${esc(h.n)}</div>`:''}</div>`).join('')}<div style="font-size:9pt;margin-top:3mm">早く元気になってね。　${esc(S.cls)} 担任</div></div>`).join('')}</div>`)},
   csv(){downloadCSV(`配布の記録_${S.cls}.csv`,[['日','題','種類','メモ','休み','まだ渡していない','回収した数','まだ出していない'],...S.hs.map(h=>[h.d,h.t,KIND[h.k][0],h.n,h.ab.map(nm).join(' '),owe(h).map(nm).join(' '),h.k==='ret'?h.rc.length:'',notRet(h).map(nm).join(' ')])])},
   exp(){download(`配布の記録_${ymd(new Date())}.json`,JSON.stringify({app:'print-ban',S}))},
-  async imp(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parsef.text;if(j.app!=='print-ban')throw 0;if(!await confirmBox('今のデータを読みこんだデータに置きかえますか？','置きかえる'))return;S={...defaults(),...j.S};save();render()}catch(e){toast('読みこめませんでした')}}};
+  async imp(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parse(f.text);if(j.app!=='print-ban'||!j.S?.hs)throw 0;if(!await confirmBox('今のデータを読みこんだデータに置きかえますか？','置きかえる'))return;S={...defaults(),...j.S};render();save()&&toast('読みこみました')}catch(e){toast('読みこめませんでした')}}};
 const tog=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;save();render();return}
   const sh=e.target.closest('[data-show]');if(sh){S.show=sh.dataset.show;save();render();return}
